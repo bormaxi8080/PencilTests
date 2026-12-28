@@ -1,35 +1,29 @@
 # PencilTests
-### A well-known humoring legal article about testing a pencil.
 
-Это копия моей нашумевшей в свое время юмористической статьи про тестирование карандаша на Habr:
+[![Buy Me a Coffee](docs/assets/github/buy-me-a-coffee.svg)](https://buymeacoffee.com/osintech)
 
-> https://habr.com/ru/post/193902/
+**How would you test a pencil with an eraser at one end?**
 
-Локальная копия статьи:
+[Read in English](https://pencils.osintech.dev/) · [Read in Russian](https://pencils.osintech.dev/ru.html) · [Original on Habr](https://habr.com/ru/post/193902/)
 
-> PDF: [PencilTests.pdf](PencilTests.pdf)
+I got this question in a QA interview. I wanted to hand in something the interviewer would remember. By the time I finished, my test plan covered everything from a loose eraser to a pencil in zero gravity.
 
-> MHT (RAW): [PencilTests.mht](PencilTests.mht)
+Years later, I was interviewing a QA candidate when she asked me, “Maxim, did you write that pencil article on Habr?”
 
-Сохранено в репозитарий на всякий случай ))
+“Yes.”
 
-На данный момент статья набрала на Хабре более 300 тысяч прочтений.
- 
-Пару лет назад я был очень удивлен, когда собеседовав девушку QA к нам в компанию, услышал от нее вопрос:
+“We used it to train junior testers.”
 
-- Максим, а это Ваша статья была на Хабре про карандаш? 
-- Да
-- Удивительно, а мы по ней джунов много раз учили...
-- o))
+I wrote it for fun. I’m not a professional tester, and I never expected it to become teaching material. By the time I archived it, the article had passed 300,000 views.
 
-Когда я писал это, я хотел пошутить над простым тестовым заданием. Хотелось сделать что-то нестандартное, не стыдное и запоминающееся, а не просто что-то унылое, которое выбросят через пару дней в корзину.
+— Maxim Marshak · [OSINTech](https://osintech.dev/)
 
-Я ни в коем случае не профессиональный QA.
+## Archive
 
-Я ни в коем случае не претендую на то, что можно было бы в этой статье написать еще: про метрики, трудозатраты, менеджмент и прочее. Просто в тот момент это было по фану, и все. Немного наивно и смешно.
+The [PDF](PencilTests.pdf) and [MHT snapshot](PencilTests.mht) preserve the Russian publication from September 16, 2013. The web edition includes a lightly edited Russian text, an English adaptation and all 16 illustrations from the article. The stress tests are jokes. Please leave the chainsaw in the shed.
 
-Наверное, мне все же это удалось ) Рейтинг говорит сам за себя.
+## Local preview
 
+Run `python3 -m http.server 8000 --directory docs` from the repository root and open [localhost:8000](http://localhost:8000/). The two HTML files are the editable sources. Keep their section IDs aligned so language changes preserve the reading position.
 
-С уважением, автор.
-
+GitHub Pages serves `main:/docs`. For a release, update [VERSION](VERSION), both footers and the [changelog](CHANGELOG.md), then tag the commit as `vMAJOR.MINOR.PATCH`. See the [task list](TODO.md).

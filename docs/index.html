@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to test a pencil · PencilTests · OSINTech</title>
+<meta name="description" content="A QA interview assignment, one eraser and an unlimited test budget.">
+<link rel="canonical" href="https://pencils.osintech.dev/">
+<link rel="alternate" hreflang="en" href="https://pencils.osintech.dev/">
+<link rel="alternate" hreflang="ru" href="https://pencils.osintech.dev/ru.html">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+<script src="reader.js"></script>
+<script>
+if (location.origin === 'https://pencils.osintech.dev') {
+  const beacon = document.createElement('script');
+  beacon.type = 'module';
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.dataset.cfBeacon = '{"token":"c270036584c448e7b79a396740996683"}';
+  beacon.referrerPolicy = 'no-referrer';
+  document.head.append(beacon);
+}
+</script>
+</head>
+<body id="top">
+<header>
+<a class="brand" href="https://osintech.dev/"><img src="assets/lockup-on-dark.svg" alt="OSINTech"><img src="assets/lockup-on-light.svg" alt="OSINTech"></a>
+<a id="language" href="ru.html" lang="ru">RU</a>
+<button hidden aria-label="Dark theme">◐</button>
+<a class="os-coffee" href="https://buymeacoffee.com/osintech" target="_blank" rel="noopener noreferrer">
+  <img src="assets/github/buy-me-a-coffee.svg" width="200" height="48" alt="Buy Me a Coffee">
+</a>
+</header>
+<main>
+<div class="hero">
+<div><small>PencilTests &nbsp; / &nbsp; QA &nbsp; · &nbsp; 16.09.2013</small>
+<h1>How to test a pencil</h1>
+<p>A QA interview assignment, one eraser and an unlimited test budget.</p>
+<strong>Maxim Marshak</strong> · <a href="https://habr.com/ru/post/193902/" target="_blank" rel="noopener noreferrer">Original on Habr ↗</a></div>
+<img src="pencil.svg" alt="">
+</div>
+<div class="layout">
+<nav><small>Contents</small><ol>
+<li><a href="#scope">Assumptions</a></li>
+<li><a href="#scoring">Scoring</a></li>
+<li><a href="#inspection">Out of the box</a></li>
+<li><a href="#quality">Workmanship</a></li>
+<li><a href="#usability">Usability</a></li>
+<li><a href="#function">Functional tests</a></li>
+<li><a href="#eco">Environmental impact</a></li>
+<li><a href="#safety">Safety</a></li>
+<li><a href="#design">Appearance</a></li>
+<li><a href="#sharpening">Sharpening</a></li>
+<li><a href="#stress">Stress tests</a></li>
+<li><a href="#performance">Performance</a></li>
+</ol><a href="#top">↑ Back to top</a></nav>
+<article>
+<p>Some time ago I interviewed for a QA engineering job at a well-known Russian IT company. With their permission, I posted my solution to the interview assignment on my blog. It got several thousand views in no time, so I had the bright idea of putting it on Habr too. In accordance with Habr etiquette, I have removed the smileys.</p>
+<p>The assignment was simple. Describe the steps you would take to test an ordinary pencil with an eraser at one end. Be thorough.</p>
+<p>I happen to have a soft spot for pencils. I enjoyed this assignment immensely and discovered all sorts of things I’d never suspected.</p>
+<p>Here’s our pencil.</p>
+<figure><img src="assets/00.jpg" width="300" height="300" loading="lazy" alt="Pencil with an eraser"></figure>
+<h2 id="scope">Assumptions</h2>
+<p>1. It’s a wooden or plastic pencil. We can rule out mechanical pencils. Nobody mentioned colour, so technically we might have a coloured pencil, probably intended for drawing. Let’s save the question of testing every colour for another interview.</p>
+<p>2. Has the factory sharpened it? We’ll cover both cases.</p>
+<p>3. The eraser is permanently attached to the other end.</p>
+<p>4. With a sample size of one, we’ll have to skip a few tests. A pencil is, alas, a non-renewable resource. We have to sharpen it, write with it and do several other interesting things to it.</p>
+<p>5. Let’s assume we can see the packaging, identify the manufacturer and read the specifications. Otherwise our test coverage shrinks again.</p>
+<figure><img src="assets/01.jpg" width="320" height="169" loading="lazy" alt="Pencils in factory trays"></figure>
+<h2 id="scoring">Scoring</h2>
+<p>Each test gets a pass or a fail. For a pass, we can also agree on a scale in advance, say zero for dreadful and ten for excellent. We’ll try to put numbers on a few properties too. That should give us enough data to compare models.</p>
+<h2 id="inspection">Out of the box</h2>
+<ul>
+<li>If it came sharpened, can we write with it straight away? Some manufacturers manage to sharpen a pencil so skilfully that you have to sharpen it again before it will write.</li>
+<li>If it came blunt, how convenient is that default setting when you have neither a sharpener nor a craft knife? Will the pencil require initialisation?</li>
+<li>Does the eraser stay put when we first touch it? Does it at least look firmly attached?</li>
+<li>Can we find a hardness grade, lead diameter, intended use, special features and a maker’s name?</li>
+</ul>
+<figure><img src="assets/02.png" width="320" height="320" loading="lazy" alt="Pencil and labelled packaging"></figure>
+<ul>
+<li>Is the barrel round, hexagonal, triangular or oval with a broad lead? Try a round one for drawing and a hexagonal one for writing and drafting. Which tires the hand first? A triangular barrel may be easier for children or anyone who has trouble gripping a pencil.</li>
+<li>Wood or plastic?</li>
+<li>Is it lacquered?</li>
+<li>Check the box and wrapper for the maker and specifications too.</li>
+</ul>
+<h2 id="quality">Workmanship</h2>
+<ul>
+<li>Look for splinters, uneven surfaces, runs in the lacquer and other factory defects.</li>
+<li>Are the markings crisp and legible?</li>
+<li>Is the metal ferrule straight? Does it catch on clothing or skin?</li>
+</ul>
+<h2 id="usability">Usability</h2>
+<ul>
+<li>Is the pencil comfortable to hold? Does it slip out of your hand as you work?</li>
+<li>Look for raised dots of paint like the ones on a Faber-Castell Grip 2001. Repeat the previous test.</li>
+<li>For people with low vision, try a hexagonal or triangular barrel. A round pencil that has rolled under the desk can be remarkably hard to find.</li>
+</ul>
+<h2 id="function">Functional tests</h2>
+<p>Let’s draw on paper.</p>
+<figure><img src="assets/03.jpg" width="250" height="253" loading="lazy" alt="How to draw a horse in two steps"></figure>
+<ul>
+<li>Establish that the pencil can, in fact, draw.</li>
+<li>Do the darkness and quality of the marks match the hardness grade? Try a faint line, a rich dark one and a little shading.</li>
+<li>Press hard. Does the lead break?</li>
+<li>Give the lead a tug. It should stay in the barrel.</li>
+<li>Tap the pencil on the table a few times. The lead should stay in one piece and in the pencil.</li>
+<li>Check for crumbling and breakage while drawing too.</li>
+<li>Look for smudges on hands, clothes and the drawing itself.</li>
+<li>Does the barrel pick up dirt from your fingers? I’d put my money on a lacquered finish here.</li>
+</ul>
+<h3>Now try the eraser</h3>
+<figure><img src="assets/04.jpg" width="320" height="180" loading="lazy" alt="Detached eraser and ferrule"></figure>
+<ul>
+<li>Does it earn its keep, or does it mostly get in the way?</li>
+<li>Can it remove words and drawings without spreading graphite around the page?</li>
+<li>Does it still work after a while, or has it turned to stone?</li>
+<li>Look for peeling or loosening. The ferrule should stay straight and leave no scratches on fingers or paper.</li>
+<li>Can we write on the spot we just erased?</li>
+<li>Repeat with a separate eraser.</li>
+</ul>
+<figure><img src="assets/05.jpg" width="170" height="170" loading="lazy" alt="Separate eraser"></figure>
+<p>Now try drafting and then writing. Same tests, slightly different starting conditions. There are school pencils, office pencils, drafting pencils and artists’ pencils. My original count ran to over 370 varieties. Plenty of scope for imagination.</p>
+<p>Try heavy paper, cardboard, newsprint, a piece of timber, a wall and the floor. The last two make more sense if you’re renovating.</p>
+<figure><img src="assets/06.jpg" width="250" height="221" loading="lazy" alt="Marking plywood"></figure>
+<ul>
+<li>Try drawing through carbon paper. Any surprises?</li>
+<li>Storage and transport count too. Does it fit the pencil holder? How does it travel in a pocket or bag? Does it stab you, snap or crumble?</li>
+</ul>
+<h2 id="eco">Environmental impact</h2>
+<p>What kind of lacquer is it? Is it water-based? This doubles as a safety question. The box rarely tells the whole story, and chemical analysis seems a bit much for a job interview.</p>
+<figure><img src="assets/07.jpg" width="320" height="314" loading="lazy" alt="Three beakers of coloured liquid"></figure>
+<p>Children have a habit of eating pencils. So do some adults. By my reckoning I get through several a year. Science has yet to tell me how much of what I’m ingesting. I could try to calculate it. Somehow I’d rather leave that one alone.</p>
+<p>My vote goes to the plain, unvarnished pencils without erasers you used to find by the handful at IKEA and Leroy Merlin. This is also why I dislike pencils with erasers. The eraser is awkward to eat, and the metal bit doubly so.</p>
+<h2 id="safety">Safety</h2>
+<ul>
+<li>Could the pencil scratch you, cause a cut during sharpening or injure an eye?</li>
+<li>Is it suitable for a child? Check the age range and consider the child’s development and grip. Some children’s models have triangular barrels.</li>
+</ul>
+<figure><img src="assets/08.jpg" width="320" height="240" loading="lazy" alt="A child drawn in coloured pencil"></figure>
+<ul>
+<li>What about people with disabilities, including people with low vision?</li>
+<li>Which ISO or GOST standards apply? Does it meet them?</li>
+</ul>
+<h2 id="design">Appearance</h2>
+<ul>
+<li>Classic Koh-I-Noor yellow or something less conventional? People have their reasons.</li>
+<li>Look at the overall design and finish.</li>
+<li>Round, triangular or hexagonal?</li>
+<li>Does the packaging give you any pleasure at all?</li>
+</ul>
+<figure><img src="assets/09.jpg" width="320" height="283" loading="lazy" alt="A phone on a Steve Jobs book"></figure>
+<p>We could use those answers to work out who might buy this pencil, where it would sell, whether to advertise and how much to spend. I’m no marketer, but I suspect there’s another interview assignment hiding in there.</p>
+<h2 id="sharpening">Sharpening</h2>
+<p>The obvious candidate is a pencil sharpener. For soft pencils and retouching leads, there’s sandpaper. My original list continued with a straight razor, a craft knife, a kitchen knife, a cleaver and a surgical scalpel.</p>
+<p>And in the absence of tools? Teeth, a shard of glass, a fork… Let’s leave those in the category of theoretical epic failures.</p>
+<figure><img src="assets/10.jpg" width="320" height="320" loading="lazy" alt="A chainsaw"></figure>
+<h3>Score each tool separately</h3>
+<ul>
+<li>Can it sharpen this pencil at all? Imagine taking sandpaper to a plastic barrel, or a hunting knife to a tiny stub.</li>
+<li>How much effort does it take? I’ve met pencils from a well-known manufacturer that appeared to be made of solid iron.</li>
+<li>Is the lead intact during and after sharpening?</li>
+<li>Does the pencil itself crack or crumble?</li>
+<li>Look for splitting, burrs and rough edges.</li>
+<li>Does the lead stay in the barrel?</li>
+<li>Does the lacquer stay on in one piece?</li>
+<li>Can the newly sharpened pencil write, draw and draft?</li>
+</ul>
+<p>My original sharpening score was K = M / N, with M successes and N failures. Lower scores mean worse results with that tool. If every attempt succeeds, congratulations. You’ve just found a division-by-zero bug in the test.</p>
+<h2 id="stress">Stress tests</h2>
+<p>Time to break everything that can be broken. In the interests of making it all work properly, of course. The following is a thought experiment.</p>
+<ul>
+<li>After several drops onto the floor, is the barrel undamaged and the lead still whole?</li>
+<li>How much bending can it take before it snaps?</li>
+<li>How well does the end stand up to a particularly dedicated pencil chewer? Some manufacturers give this considerable thought.</li>
+</ul>
+<figure><img src="assets/11.jpg" width="320" height="291" loading="lazy" alt="A pile of IKEA pencils"></figure>
+<p>I love IKEA pencils. Small enough for a tiny bag. Tough enough to drop several times. And delicious.</p>
+<p>Next on the imaginary lab schedule are a soak in water followed by drying, brief exposure to acids and alkalis, freezing and thawing (a snowdrift will do), then heating and cooling.</p>
+<p>I draw the line at setting it on fire. I doubt we’d get much use out of it afterwards, unless James Bond has a pencil that neither burns nor sinks.</p>
+<figure><img src="assets/12.jpg" width="320" height="180" loading="lazy" alt="Sharpening a pencil"></figure>
+<p>If the test budget is unlimited, or the manufacturer is paying handsomely for the publicity, we’ll book some time in zero gravity.</p>
+<figure><img src="assets/13.jpg" width="320" height="209" loading="lazy" alt="Astronaut in orbit"></figure>
+<p>After each ordeal, repeat the functional tests and sharpen the pencil. We can dispense with the appearance tests. By now I suspect we’ll be lucky to have something that vaguely resembles a pencil.</p>
+<figure><img src="assets/14.jpg" width="250" height="155" loading="lazy" alt="Worn pencil tips"></figure>
+<h2 id="performance">Performance</h2>
+<p>How many pages can a pencil fill? We could sit down and find out. Wearing out an entire pencil, especially a good one, takes some doing. Let’s try a little arithmetic instead.</p>
+<p>Suppose a pencil of a given shape, hardness and lead diameter yields X A4 pages (or X kilometres of writing) for Y centimetres of length. Ask the manufacturer, Google or your local library. Underline whichever applies.</p>
+<p>Suppose that figure assumes we write down to the last millimetre. Anything shorter than 4 cm is hard to hold, and the eraser and ferrule take another centimetre. That leaves Y − 5 cm. At roughly a centimetre per sharpening, an 18 cm pencil gives us about 13 attempts.</p>
+<p>Let L be our starting length in centimetres and N the number of failed sharpenings, each costing another centimetre of usable pencil.</p>
+<p class="formula">Estimated yield = (L − 5 − N) × (X / Y)</p>
+<p>Suppose failures become more frequent by a factor of K in the second half of the pencil’s life.</p>
+<p class="formula">Estimated yield = ((L − 5 − N) / 2 + (L − 5 − K × N) / 2) × (X / Y)</p>
+<p>Or just count the successful sharpenings, V, assuming a centimetre each.</p>
+<p class="formula">Estimated yield = V × X / Y</p>
+<p>These are gloriously rough estimates. You can refine them all you like. I just wanted to show that even a pencil’s output lends itself to arithmetic.</p>
+<h3>P.S.</h3>
+<p>I’m sure there’s plenty more we could test. I used a perfectly ordinary pencil to work all this out. It didn’t have an eraser.</p>
+<p>Here are the test results in graphical form.</p>
+<figure><img src="assets/15.jpg" width="286" height="320" loading="lazy" alt="A bar chart made of pencils"></figure>
+</article>
+</div>
+</main>
+<footer><a href="#top">↑ Back to top</a><a href="https://github.com/bormaxi8080/PencilTests">GitHub · v1.0.0</a><a href="https://github.com/bormaxi8080/PencilTests/blob/main/PencilTests.pdf">PDF · RU</a></footer>
+</body></html>

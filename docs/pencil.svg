@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320">
+ <defs>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#71968c" fill="none" opacity=".36"/></pattern>
+ </defs>
+ <rect width="460" height="320" rx="20" fill="url(#grid)"/>
+ <g fill="none" stroke="#6f998a"><circle cx="230" cy="160" r="128"/><circle cx="230" cy="160" r="95" stroke-dasharray="4 5"/><path d="M18 160H442M230 12V308"/></g>
+ <g transform="translate(230 160) rotate(-32)" stroke="#142c2a" stroke-width="2" stroke-linejoin="round">
+  <path d="M-209 0L-136-27H147V27H-136Z" fill="#efc997"/>
+  <path d="M-209 0L-185-9V9Z" fill="#142c2a"/>
+  <path d="M-136-27H147V27H-136Q-153 14-136 8Q-153 0-136-8Q-153-14-136-27" fill="#c1f583"/>
+  <path d="M-136 8H147V27H-136Q-153 14-136 8" fill="#448457"/>
+  <path d="M-136-8H147V8H-136Q-153 0-136-8" fill="#87c85e"/>
+  <text x="78" y="5" font-family="monospace" font-size="14" font-weight="bold" stroke="none" fill="#142c2a">HB</text>
+  <rect x="158" y="-26" width="52" height="52" rx="10" fill="#f2947c"/>
+  <rect x="122" y="-28" width="48" height="56" rx="3" fill="#b6c8c8"/>
+  <path d="M129-27V27M136-27V27M156-27V27M163-27V27"/>
+ </g>
+</svg>
