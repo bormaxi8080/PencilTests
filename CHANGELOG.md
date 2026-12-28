@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-12-28
+
+- Added the shared OSINTech project navigation to both editions for cross-site browsing and domain monitoring.
+
 ## 1.0.0 — 2026-12-28
 
 - Published the first versioned OSINTech web edition in English and Russian.
