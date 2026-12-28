@@ -6,7 +6,7 @@
 
 [Read in English](https://pencils.osintech.dev/) · [Read in Russian](https://pencils.osintech.dev/ru.html) · [Original on Habr](https://habr.com/ru/post/193902/)
 
-I got this question in a QA interview. I wanted to hand in something the interviewer would remember. By the time I finished, my test plan covered everything from a loose eraser to a pencil in zero gravity.
+This one comes from deep in the archives. I wrote it as a joke in 2013 after a QA interview. I wanted to hand in something the interviewer would remember. By the time I finished, my test plan covered everything from a loose eraser to a pencil in zero gravity.
 
 Years later, I was interviewing a QA candidate when she asked me, “Maxim, did you write that pencil article on Habr?”
 
